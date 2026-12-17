@@ -1,0 +1,7 @@
+# Resume Kit - https://resumekit.onslate.in/
+User-agent: *
+Allow: /
+
+# Nothing here needs hiding: the app is one public page and every asset
+# (css, js, favicon, og-image) is meant to be crawlable.
+Sitemap: https://resumekit.onslate.in/sitemap.xml
