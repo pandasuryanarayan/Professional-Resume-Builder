@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="build" content="20261225-01">
 
     <!-- Google Search Console ownership verification -->
     <meta name="google-site-verification" content="xxOtj9KUyK482tbenms-cIpBVEUSQMcN_QY32tijwNc" />
@@ -100,7 +101,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- Application Styles -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261225-01">
 </head>
 <body class="flex flex-col items-center justify-center p-2 sm:p-4">
 
@@ -447,10 +448,10 @@
     </div>
 
     <!-- MODULAR JAVASCRIPT ARCHITECTURE (loaded in dependency order) -->
-    <script src="js/storage.js"></script>
-    <script src="js/templates.js"></script>
-    <script src="js/ui-manager.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/storage.js?v=20261225-01"></script>
+    <script src="js/templates.js?v=20261225-01"></script>
+    <script src="js/ui-manager.js?v=20261225-01"></script>
+    <script src="js/app.js?v=20261225-01"></script>
 
     <!-- Always run the newest deployed build (see sw.js) -->
     <script>
@@ -472,6 +473,25 @@
                 });
             });
         }
+    </script>
+
+    <!-- Build check: if a newer build is live, reload once to pick it up -->
+    <script>
+        (function () {
+            var meta = document.querySelector('meta[name="build"]');
+            if (!meta || !window.fetch) return;
+            var current = meta.getAttribute('content');
+
+            fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (data) {
+                    if (!data || !data.build || data.build === current) return;
+                    if (sessionStorage.getItem('rk-build-reloaded') === data.build) return;
+                    sessionStorage.setItem('rk-build-reloaded', data.build);
+                    location.reload();
+                })
+                .catch(function () {});
+        })();
     </script>
 </body>
 </html>
