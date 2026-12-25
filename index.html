@@ -451,5 +451,27 @@
     <script src="js/templates.js"></script>
     <script src="js/ui-manager.js"></script>
     <script src="js/app.js"></script>
+
+    <!-- Always run the newest deployed build (see sw.js) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                var hadController = !!navigator.serviceWorker.controller;
+
+                navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+                    .then(function (registration) { registration.update(); })
+                    .catch(function () {});
+
+                navigator.serviceWorker.addEventListener('controllerchange', function () {
+                    // A new worker took over. Reload once so the page shows the new build,
+                    // unless this is the first install (the page is already fresh) or we
+                    // have just reloaded.
+                    if (!hadController || sessionStorage.getItem('rk-sw-reloaded')) return;
+                    sessionStorage.setItem('rk-sw-reloaded', '1');
+                    location.reload();
+                });
+            });
+        }
+    </script>
 </body>
 </html>
